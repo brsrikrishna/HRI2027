@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Makes Robot Motion Hesitant? | HRI 2027</title>
+  <meta name="description" content="Project page for the HRI 2027 paper. Eleven trained dancers taught a robot arm hesitant reaches at three levels. We measured what changed in the motion and tested whether decoders and human observers can read the level.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://brsrikrishna.github.io/HRI2027/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What Makes Robot Motion Hesitant?">
+  <meta property="og:description" content="Producing and perceiving hesitancy in robotic manipulators. HRI 2027.">
+  <meta property="og:url" content="https://brsrikrishna.github.io/HRI2027/">
+  <meta property="og:image" content="https://brsrikrishna.github.io/HRI2027/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Title card: What Makes Robot Motion Hesitant? A short direct line and a longer wandering line lead to the same goal.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- For scholarly indexing. When the paper is online, add citation_doi and citation_pdf_url. -->
+  <meta name="citation_title" content="What Makes Robot Motion Hesitant? Producing and Perceiving Hesitancy in Robotic Manipulators">
+  <meta name="citation_author" content="Bangalore Raghu, Srikrishna">
+  <meta name="citation_author" content="Soukhovei, Anna">
+  <meta name="citation_author" content="Vankineni, Divya Sai Sindhuja">
+  <meta name="citation_author" content="Roncone, Alessandro">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27)">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Sections">
+    <a class="brand" href="#top">Hesitant Robot Motion</a>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+<!-- CLIPS-OFF (1 of 3): delete this line and the matching CLIPS-END line to publish the motion clips. See README.md.
+      <li><a href="#motion">Motion</a></li>
+CLIPS-END -->
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#studies">Studies</a></li>
+      <li><a href="#design">Design hypotheses</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= Title ================= -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="venue"><strong>HRI 2027</strong> · ACM/IEEE International Conference on Human-Robot Interaction · Santa Clara, CA · March 8–12, 2027</p>
+      <h1>What Makes Robot Motion Hesitant?
+        <span class="sub">Producing and Perceiving Hesitancy in Robotic Manipulators</span>
+      </h1>
+      <ul class="authors">
+        <li>Srikrishna Bangalore Raghu</li>
+        <li>Anna Soukhovei</li>
+        <li>Divya Sai Sindhuja Vankineni</li>
+        <li>Alessandro Roncone</li>
+      </ul>
+      <p class="affil">University of Colorado Boulder</p>
+
+      <p class="lead">Eleven trained dancers taught a robot arm to reach hesitantly at three commanded levels. We measured what changed in the motion, and we tested whether learned decoders and human observers could read the level back.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#findings">See the findings</a>
+<!-- CLIPS-OFF (2 of 3): delete this line and the matching CLIPS-END line to publish the motion clips.
+        <a class="btn" href="#motion">Watch the motion</a>
+CLIPS-END -->
+        <!-- EDIT when the paper is online: replace the next line with
+             <a class="btn" href="https://doi.org/YOUR-DOI">Paper</a> -->
+        <span class="btn is-soon">Paper <small>coming soon</small></span>
+        <a class="btn" href="#cite">Cite</a>
+      </div>
+
+      <div class="motif">
+        <svg viewBox="0 0 1000 150" role="img" aria-labelledby="motif-title">
+          <title id="motif-title">Illustration of two reaches toward the same goal. One is short and direct. The other is longer, wanders to the side, and turns back twice before it arrives.</title>
+          <path class="m-direct" pathLength="1" d="M48 92 C 300 78, 650 74, 932 88"/>
+          <path class="m-hesitant" pathLength="1" d="M48 92 C 104 92, 150 44, 222 46 C 292 48, 300 128, 362 126 C 424 124, 432 66, 372 62 C 310 58, 300 16, 382 20 C 472 24, 500 98, 562 102 C 614 105, 642 78, 602 66 C 570 56, 612 28, 682 42 C 762 58, 800 134, 862 118 C 902 108, 916 96, 932 88"/>
+          <circle class="m-start" cx="40" cy="92" r="8"/>
+          <g class="m-block">
+            <rect x="940" y="66" width="34" height="8" rx="2"/>
+            <rect x="943" y="76" width="28" height="8" rx="2"/>
+            <rect x="940" y="86" width="34" height="8" rx="2"/>
+            <rect x="943" y="96" width="28" height="8" rx="2"/>
+            <rect x="940" y="106" width="34" height="8" rx="2"/>
+          </g>
+          <text x="150" y="116">direct reach</text>
+          <text class="m-label-h" x="446" y="20">hesitant reach</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Overview figure ================= -->
+  <section aria-label="Overview of the work">
+    <div class="wrap">
+      <figure class="fig fig--xwide">
+        <div class="fig-frame">
+          <a href="assets/img/teaser.png" title="Open the figure at full size">
+            <picture>
+              <source srcset="assets/img/teaser.webp" type="image/webp">
+              <img src="assets/img/teaser.png" width="2118" height="373" decoding="async"
+                   alt="Overview of the work in four blocks. First, the kinesthetic teaching study, with photographs of the robot arm overlaid with one direct trajectory and with slight, significant, and extreme hesitant trajectories, 22 of each. Second, the end-effector analysis with four descriptor families: geometry, timing, smoothness, and amplitude. Third, machine decoding, in which an LSTM and a Transformer feed a shared readout for classification and regression of the level. Fourth, the in-person perception study with 33 participants, who answer what the robot is expressing in Phase 1 and how hesitant it is in Phase 2.">
+            </picture>
+          </a>
+        </div>
+        <p class="fig-hint">Swipe sideways to see the whole figure.</p>
+        <figcaption>Eleven dancers kinesthetically teach 66 hesitant trajectories at three levels. We analyze the recordings with end-effector descriptors and LSTM/Transformer decoding, while evaluating them in a two-phase perception study with 33 observers.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= Abstract ================= -->
+  <section class="band" id="abstract">
+    <div class="wrap">
+      <ul class="stats" aria-label="The study in numbers">
+        <li><strong>11</strong> trained dancers as teachers</li>
+        <li><strong>66</strong> hand-guided trajectories</li>
+        <li><strong>3</strong> commanded levels: slight, significant, extreme</li>
+        <li><strong>33</strong> observers, in person</li>
+      </ul>
+
+      <div class="split">
+        <div class="short">
+          <h2>In short</h2>
+          <ol class="keys">
+            <li>A more hesitant reach is longer and more circuitous, with more retreats. Peak speed and acceleration show no detectable change.</li>
+            <li>Learned decoders identify the commanded level for dancers they have never seen (κ&nbsp;=&nbsp;0.76). They do not exceed a rule that uses the duration of the motion alone (κ&nbsp;=&nbsp;0.75).</li>
+            <li>Observers who had not been told about hesitancy attributed it to these motions, and almost never to the direct motion at its original speed. A slowed direct motion drew similar attributions, and only the extreme level exceeded it.</li>
+            <li>Once told, the observers rated hesitant motion higher than direct motion slowed to the same duration.</li>
+          </ol>
+        </div>
+
+        <div class="abstract">
+          <h2>Abstract</h2>
+          <!-- Keep this text identical to the abstract of the published paper. -->
+          <p>In human–robot collaboration scenarios, <em>how</em> a robot moves can be as informative as <em>what</em> it is doing. When a robot is unsure whether it can succeed at its task, its motion can be shaped to convey hesitancy. Prior work has asked which individual quantities of a fixed robot motion or template shift perceived hesitancy. This paper asks which quantities change, and how, when motion is primarily produced to express a commanded level of hesitancy. In a kinesthetic teaching study, eleven trained dancers taught a manipulator 66 free-form targeted trajectories at three hesitancy levels (i.e., slight, significant, and extreme). Analyzing the data via end-effector descriptors spanning geometry, timing, smoothness, and amplitude, we see that a higher level is produced as a longer and more circuitous reach with more retreats, while peak speed and acceleration show no detectable change. Learned decoders identify the commanded level for unseen dancers (κ&nbsp;=&nbsp;0.76), but they do not exceed a rule based on the duration of the motion alone. In an in-person study, 33 unprimed observers attributed hesitancy to these motions and almost never to the direct, non-hesitant motion at its original speed. However, a slowed direct motion drew similar attributions, and only the extreme level exceeded it. Once primed, the observers decoded the level above chance, although less accurately than the duration rule, and they rated hesitant motion higher than direct motion slowed to the same duration. These results suggest a design hypothesis for generating hesitant motion, in which elapsed time sets the level and a circuitous, retreating path is a candidate cue that separates hesitancy from mere slowness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- CLIPS-OFF (3 of 3): delete this line and the matching CLIPS-END line to publish the motion clips. Also delete the line "media/" from .gitignore.
+  <section id="motion">
+    <div class="wrap" data-clips>
+      <p class="eyebrow">Simulation replay</p>
+      <h2>See the motion</h2>
+      <p class="measure" id="clips-about">Four recorded reaches toward the Jenga tower, replayed in simulation. The first is the direct reference. The other three are one dancer's takes at the slight, significant, and extreme levels. All four start together, so you can watch when each one arrives.</p>
+
+      <div class="clips-grid">
+        <figure class="clip" data-seconds="3.2">
+          <video src="media/direct.mp4" poster="media/direct.jpg" width="528" height="416" preload="metadata" muted playsinline controls aria-describedby="clips-about"></video>
+          <figcaption>
+            <span class="clip-name">Direct <span class="clip-time">3.2&nbsp;s</span></span>
+            <span class="clip-bar" aria-hidden="true"><span class="clip-fill"></span></span>
+          </figcaption>
+        </figure>
+        <figure class="clip" data-seconds="7.33">
+          <video src="media/slight.mp4" poster="media/slight.jpg" width="528" height="416" preload="metadata" muted playsinline controls aria-describedby="clips-about"></video>
+          <figcaption>
+            <span class="clip-name">Slight <span class="clip-time">7.3&nbsp;s</span></span>
+            <span class="clip-bar" aria-hidden="true"><span class="clip-fill"></span></span>
+          </figcaption>
+        </figure>
+        <figure class="clip" data-seconds="10.53">
+          <video src="media/significant.mp4" poster="media/significant.jpg" width="528" height="416" preload="metadata" muted playsinline controls aria-describedby="clips-about"></video>
+          <figcaption>
+            <span class="clip-name">Significant <span class="clip-time">10.5&nbsp;s</span></span>
+            <span class="clip-bar" aria-hidden="true"><span class="clip-fill"></span></span>
+          </figcaption>
+        </figure>
+        <figure class="clip" data-seconds="18.23">
+          <video src="media/extreme.mp4" poster="media/extreme.jpg" width="528" height="416" preload="metadata" muted playsinline controls aria-describedby="clips-about"></video>
+          <figcaption>
+            <span class="clip-name">Extreme <span class="clip-time">18.2&nbsp;s</span></span>
+            <span class="clip-bar" aria-hidden="true"><span class="clip-fill"></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="clips-controls">
+        <button class="btn btn-primary" type="button" data-clips-play hidden>Play all four</button>
+        <span class="clips-clock" data-clips-clock aria-live="off"></span>
+      </div>
+      <p class="clips-note">These four recordings last 3.2&nbsp;s, 7.3&nbsp;s, 10.5&nbsp;s, and 18.2&nbsp;s. Across the dataset, the three levels last 7.4&nbsp;s, 10.4&nbsp;s, and 16.8&nbsp;s on average. The clips have no sound.</p>
+    </div>
+  </section>
+CLIPS-END -->
+
+  <!-- ================= Findings ================= -->
+  <section id="findings">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>What we found</h2>
+
+      <article class="finding">
+        <div class="finding-head">
+          <span class="finding-num" aria-hidden="true">1</span>
+          <h3>A more hesitant reach is longer and less direct</h3>
+          <div class="finding-body">
+            <p>The mean path keeps a similar course at all three levels. The individual trajectories spread from a narrow bundle at the slight level to a dense tangle at the extreme level. All three path-geometry descriptors follow the commanded level, and every dancer shifts in the predicted direction from slight to extreme.</p>
+            <p>The median directness ratio falls from 0.68 to 0.49 to 0.30. The backtracking fraction rises from 0.09 to 0.12 to 0.28, and the number of progress reversals rises from 7.5 to 10 to 14. The mean path grows from 0.65&nbsp;m to 0.86&nbsp;m to 1.32&nbsp;m, while the direct reference covers 0.41&nbsp;m.</p>
+          </div>
+        </div>
+
+        <figure class="fig fig--wide">
+          <div class="fig-frame">
+            <a href="assets/img/trajectories.png" title="Open the figure at full size">
+              <picture>
+                <source srcset="assets/img/trajectories.webp" type="image/webp">
+                <img src="assets/img/trajectories.png" width="2091" height="702" loading="lazy" decoding="async"
+                     alt="Three 3D plots of end-effector trajectories, one for each hesitancy level, with 22 trajectories per plot colored by dancer and the class mean drawn as a dashed line. The trajectories form a narrow bundle at the slight level, spread out at the significant level, and form a dense tangle at the extreme level.">
+              </picture>
+            </a>
+          </div>
+          <p class="fig-hint">Swipe sideways to see the whole figure.</p>
+          <figcaption>End-effector trajectories per hesitancy level, 22 at each level. Colors mark the eleven dancers, and the dashed line is the class mean.</figcaption>
+        </figure>
+
+        <figure class="fig fig--wide">
+          <div class="fig-frame">
+            <a href="assets/img/path-geometry.png" title="Open the figure at full size">
+              <picture>
+                <source srcset="assets/img/path-geometry.webp" type="image/webp">
+                <img src="assets/img/path-geometry.png" width="2400" height="731" loading="lazy" decoding="async"
+                     alt="Three violin plots with box plots, one for each path-geometry descriptor, across the slight, significant, and extreme levels. The median directness ratio falls from 0.68 to 0.49 to 0.30. The median backtracking fraction rises from 0.09 to 0.12 to 0.28. The median number of progress reversals rises from 7.5 to 10 to 14. A dashed line in each plot marks the non-hesitant reference trajectory.">
+              </picture>
+            </a>
+          </div>
+          <p class="fig-hint">Swipe sideways to see the whole figure.</p>
+          <figcaption>Path geometry per commanded level: (a) directness ratio, (b) backtracking fraction, (c) progress reversals. Violins show the trajectory-level distribution, and boxes give the median and the interquartile range. The dashed line is the non-hesitant reference trajectory.</figcaption>
+        </figure>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <span class="finding-num" aria-hidden="true">2</span>
+          <h3>The added time is mostly added travel, at much the same speed</h3>
+          <div class="finding-body">
+            <p>Duration rises from 7.4&nbsp;s to 10.4&nbsp;s to 16.8&nbsp;s, and the motion becomes less smooth. Peak speed, peak acceleration, and mean acceleration do not follow the level. From slight to extreme, the path grows 2.0 times and the duration 2.3 times. On a log scale, about 85% of the added time is added travel, while mean speed declines modestly.</p>
+            <p>After duration is partialed out, no residual effect of the smoothness descriptors or of mean speed survives correction for multiple comparisons. We therefore state the signature as a longer and more circuitous reach at much the same speed.</p>
+            <p class="note">The dancers hand-guided a compliant arm, which partly sets the pace of the motion. The near-constant peak speed may therefore reflect the teaching modality.</p>
+          </div>
+        </div>
+
+        <figure class="fig fig--wide">
+          <div class="fig-frame">
+            <a href="assets/img/dynamics.png" title="Open the figure at full size">
+              <picture>
+                <source srcset="assets/img/dynamics.webp" type="image/webp">
+                <img src="assets/img/dynamics.png" width="2800" height="900" loading="lazy" decoding="async"
+                     alt="Eight line plots of trajectory-level means with shaded bands of one standard deviation, across the slight, significant, and extreme levels. In the top row, log dimensionless jerk rises from 14.06 to 15.51 to 17.20, acceleration peaks rise from 10.23 to 17.36 to 28.59, duration rises from 7.37 to 10.43 to 16.84 seconds, and acceleration peaks per second rise from 1.39 to 1.69 and stay at 1.69. In the bottom row, mean speed falls slightly from 0.09 to 0.08 meters per second, while mean acceleration, peak acceleration, and peak speed stay nearly flat.">
+              </picture>
+            </a>
+          </div>
+          <p class="fig-hint">Swipe sideways to see the whole figure.</p>
+          <figcaption>Dynamic descriptors across the three levels, ranked by the dancer-level effect size from slight to extreme (Cohen's <i>d</i>, <i>n</i>&nbsp;=&nbsp;11). Panels show the trajectory-level mean&nbsp;±&nbsp;1&nbsp;SD. Top row: the descriptors that track the level. Bottom row: mean speed declines, while the amplitude descriptors show no detectable change.</figcaption>
+        </figure>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <span class="finding-num" aria-hidden="true">3</span>
+          <h3>A decoder reads the level from one trajectory, and so does a duration rule</h3>
+          <div class="finding-body">
+            <p>A Transformer recovers the commanded level well above chance for dancers it never saw in training, from end-effector linear velocity alone (κ&nbsp;=&nbsp;0.76&nbsp;±&nbsp;0.05, accuracy 0.72 against a chance level of 0.33). Under this model, the end-effector signals are no less decodable than the joint signals.</p>
+            <p>A rule that assigns each trajectory to the level with the nearest mean duration reaches κ&nbsp;=&nbsp;0.75 (accuracy 0.73). The decoders therefore recover no more level information than elapsed time alone provides.</p>
+          </div>
+        </div>
+
+        <figure class="fig fig--wide">
+          <div class="fig-frame">
+            <a href="assets/img/decoding.png" title="Open the figure at full size">
+              <picture>
+                <source srcset="assets/img/decoding.webp" type="image/webp">
+                <img src="assets/img/decoding.png" width="2662" height="846" loading="lazy" decoding="async"
+                     alt="Bar chart of quadratic-weighted kappa for an LSTM and a Transformer on 22 feature sets, with error bars for the standard deviation over seeds. Five feature sets are highlighted in two groups. In the velocity channels group, the Transformer reaches 0.73 for end-effector angular velocity, 0.76 for end-effector linear velocity, and 0.76 for joint velocities. In the end-effector versus joint group, it reaches 0.72 for the 30-dimensional end-effector set and 0.68 for the 21-dimensional joint set. The other 17 feature sets are drawn in lighter colors, with Transformer values between 0.62 and 0.74. The LSTM is lower than the Transformer on every feature set. A dashed horizontal line marks the duration-only rule at 0.75.">
+              </picture>
+            </a>
+          </div>
+          <p class="fig-hint">Swipe sideways to see the whole figure.</p>
+          <figcaption>Quadratic-weighted κ (mean ± SD over five seeds) for all 22 feature sets, tested on dancers held out from training. Chance is κ&nbsp;=&nbsp;0. The dashed line marks the duration-only rule (κ&nbsp;=&nbsp;0.75). Full-strength bars mark the two comparisons that the argument rests on, and lighter bars show the remaining feature sets for context. We compare feature sets within each model and do not interpret the differences between the LSTM and the Transformer.</figcaption>
+        </figure>
+      </article>
+
+      <article class="finding finding--split">
+        <div class="finding-head">
+          <span class="finding-num" aria-hidden="true">4</span>
+          <h3>People see hesitancy without being told, mostly through elapsed time</h3>
+          <div class="finding-body">
+            <p><b>Phase 1.</b> The 33 observers watched the physical robot and described freely what it was expressing. Nobody had mentioned hesitancy. Hesitancy-related descriptions made up 30%, 33%, and 64% of the responses at the slight, significant, and extreme levels, and 1&nbsp;of&nbsp;33 responses for the direct motion at its original speed. The same direct motion stretched to 10&nbsp;s drew them in 36% of the trials, which shows that merely slowing a motion invites these attributions. Only the extreme level exceeded the stretched control.</p>
+            <p><b>Phase 2.</b> The observers now knew that the motions express hesitancy, and they scored each one from 0 to 100. The scores follow the commanded order (32, 53, and 76). The observers decoded the level with an accuracy of 0.52 against a chance level of 0.33, and a rule based on duration alone was more accurate (0.76). Duration does not explain the scores completely. At each matched duration, the hesitant motion scored higher than the slowed direct motion (32&nbsp;vs.&nbsp;25, 53&nbsp;vs.&nbsp;36, and 76&nbsp;vs.&nbsp;66), and the contrast is significant for the significant level (Holm <i>p</i>&nbsp;=&nbsp;0.002).</p>
+            <p>Perceived hesitancy thus depends primarily on elapsed time, while the form of the motion contributes to its degree.</p>
+            <p class="note">At the slight and significant levels, many of the other responses described the robot as curious about the tower or as inspecting it (40&nbsp;of&nbsp;70). Together with an exploratory analysis of backtracking, this suggests the hypothesis that exploration without retreat is read as information gathering, whereas retreats are read as doubt.</p>
+          </div>
+        </div>
+
+        <figure class="fig">
+          <div class="fig-frame">
+            <a href="assets/img/perception.png" title="Open the figure at full size">
+              <picture>
+                <source srcset="assets/img/perception.webp" type="image/webp">
+                <img src="assets/img/perception.png" width="976" height="1220" loading="lazy" decoding="async"
+                     alt="Two panels. Panel a is a stacked bar chart of the Phase 1 response codes for five conditions. The hesitancy-related share is 0.03 for the direct control at 3.2 seconds, 0.36 for the direct control stretched to 10 seconds, 0.30 for the slight level, 0.33 for the significant level, and 0.64 for the extreme level. Panel b plots the Phase 2 hesitancy score against stimulus duration. The hesitant classes score 32, 53, and 76 at about 7, 10, and 17 seconds. The direct controls score 5 at 3.2 seconds and 25, 36, and 66 when stretched to 7, 10, and 17 seconds, below the hesitant class at each matched duration.">
+              </picture>
+            </a>
+          </div>
+          <figcaption>Perception study, 33 observers. (a) Phase 1: share of each response code per condition, with the hesitancy-related share annotated. (b) Phase 2: hesitancy score against stimulus duration for the hesitant classes (circles, solid line) and the direct controls (crosses, dashed line), with 95% confidence intervals over participants. Faint dots are the 66 per-stimulus means. The asterisk marks the significant duration-matched contrast.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Studies ================= -->
+  <section class="band" id="studies">
+    <div class="wrap">
+      <p class="eyebrow">Method</p>
+      <h2>How the studies worked</h2>
+
+      <div class="studies">
+        <div class="study">
+          <h3>Teaching study</h3>
+          <p>Eleven trained dancers, with backgrounds in hip-hop, ballet, contemporary, and jazz, physically guided a Franka Emika Panda arm toward a Jenga tower. The arm always started from the same configuration, and the tower stayed at a fixed pose.</p>
+          <p>Each dancer gave two takes at each of three commanded levels, in the order slight, significant, extreme, for 11&nbsp;×&nbsp;3&nbsp;×&nbsp;2&nbsp;=&nbsp;66 trajectories. The instruction was a single sentence that named the level:</p>
+          <blockquote>“Guide the robot to the Jenga tower as if it were expressing [slight / significant / extreme] hesitancy.”</blockquote>
+          <p>We did not describe how hesitant motion should look. The dancers first saw one direct reference reach, guided by the experimenter. The robot state was recorded at 30&nbsp;Hz.</p>
+        </div>
+
+        <div class="study">
+          <h3>Perception study</h3>
+          <p>Thirty-three adults watched the physical robot replay the recorded trajectories. The direct reference served as the control, at its original duration of 3.2&nbsp;s and stretched to the mean durations of the three levels (7.4&nbsp;s, 10.4&nbsp;s, and 16.8&nbsp;s).</p>
+          <p><b>Phase 1.</b> The observers were not told that the study concerns hesitancy. They watched eight trajectories and described freely what the robot was expressing, with “nothing in particular” as an explicit option. Two authors coded the responses independently.</p>
+          <p><b>Phase 2.</b> The observers were told that the motions convey hesitancy. They watched 22 trajectories and gave each one a score from 0 to 100 and a categorical level.</p>
+          <p>Both studies were approved by the institutional review board.</p>
+        </div>
+
+        <figure class="fig fig--photo">
+          <div class="fig-frame">
+            <img src="assets/img/setup.jpg" width="711" height="813" loading="lazy" decoding="async"
+                 alt="Photograph of a dancer holding the robot arm and guiding its gripper toward a Jenga tower on a table.">
+          </div>
+          <figcaption>A dancer guides the Franka Emika Panda arm toward the Jenga tower.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Design hypotheses ================= -->
+  <section id="design">
+    <div class="wrap">
+      <p class="eyebrow">For designers of robot motion</p>
+      <h2>Design hypotheses</h2>
+      <p class="measure">The durations, the 0.41&nbsp;m reach, and the fixed goal are specific to our task. We therefore offer the following as design hypotheses and not as validated principles.</p>
+
+      <ol class="cards">
+        <li>
+          <h3>Raise the level by adding travel</h3>
+          <p>The dancers raised the level by adding travel at much the same speed. Peak speed and peak acceleration showed no detectable change.</p>
+        </li>
+        <li>
+          <h3>Compare generators with a duration-only baseline</h3>
+          <p>Machine decoding saturates on elapsed time. A generator of hesitant motion should therefore be evaluated against a baseline that uses duration alone. End-effector signals suffice for this evaluation.</p>
+        </li>
+        <li>
+          <h3>Slowness alone already invites the attribution</h3>
+          <p>Merely slowing a motion gives a weaker percept than hesitant motion of the same duration. It still draws hesitancy attributions from unprimed observers, which is a hazard for robots that are slow for other reasons.</p>
+        </li>
+        <li>
+          <h3>Use the extreme form when nobody has been told</h3>
+          <p>Unprimed observers attributed hesitancy reliably only at the extreme level. The extreme form is therefore the one to use when hesitancy must be read without priming.</p>
+        </li>
+      </ol>
+
+      <div class="limits">
+        <h3>Scope and limits</h3>
+        <ul>
+          <li>The three levels were always performed in the same order.</li>
+          <li>Hand-guiding a compliant arm partly sets the pace of the motion.</li>
+          <li>Trained dancers may produce a cleaner movement vocabulary than lay demonstrators would.</li>
+          <li>The descriptors are defined relative to a point goal on one manipulator. Their transfer to other robots and tasks is untested.</li>
+          <li>Free-form production varies path, speed, and time together, so the causal contribution of geometry is not isolated. Our next experiment will synthesize stimuli that vary geometry at a fixed duration and speed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Cite ================= -->
+  <section class="band" id="cite">
+    <div class="wrap">
+      <h2>Cite</h2>
+      <div class="bibtex">
+        <div class="bibtex-bar">
+          <span>BibTeX</span>
+          <button class="btn" type="button" data-copy="bibtex" hidden>Copy</button>
+        </div>
+        <!-- EDIT when the paper is online: add a line  doi = {10.1145/...},  and the page numbers. -->
+<pre id="bibtex" tabindex="0" aria-label="BibTeX entry">@inproceedings{bangaloreraghu2027hesitant,
+  author    = {Bangalore Raghu, Srikrishna and Soukhovei, Anna and
+               Vankineni, Divya Sai Sindhuja and Roncone, Alessandro},
+  title     = {What Makes Robot Motion Hesitant? {P}roducing and Perceiving
+               Hesitancy in Robotic Manipulators},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on
+               Human-Robot Interaction},
+  series    = {HRI '27},
+  year      = {2027},
+  location  = {Santa Clara, CA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA}
+}</pre>
+      </div>
+
+      <div class="acks">
+        <h3>Acknowledgments</h3>
+        <p>We thank Prof. Alexandra Bacula from Pacific Lutheran University, Prof. Madeline Harvey, and her students from Colorado State University for their time, support, and expertise.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Project page for the HRI 2027 paper “What Makes Robot Motion Hesitant? Producing and Perceiving Hesitancy in Robotic Manipulators”. Figures are from the paper.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

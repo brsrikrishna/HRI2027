@@ -1,0 +1,5 @@
+# The motion clips are prepared but not published yet.
+# Delete the next line when you decide to publish them (see README.md, "Motion clips").
+media/
+
+.DS_Store
